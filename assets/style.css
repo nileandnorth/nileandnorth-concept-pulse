@@ -193,7 +193,7 @@ a{color:inherit}
   text-transform:uppercase;
   letter-spacing:-.05em;
   line-height:.76;
-  font-size:clamp(2.6rem,13.8vw,11.5rem);
+  font-size:clamp(2.6rem,13.8vw,16rem);
   white-space:nowrap;
   margin:clamp(8px,1.6vw,20px) 0 0;
   padding-inline:var(--gut);
