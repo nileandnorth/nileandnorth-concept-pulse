@@ -268,7 +268,7 @@ a{color:inherit}
   padding:7px 11px;
 }
 .fig-label--acid{background:var(--acid);color:var(--ink)}
-.drop-fig .fig-label{bottom:10px;left:10px}
+.drop-fig .fig-label{top:10px;left:10px;bottom:auto}
 
 /* ---------- ticker ---------- */
 .ticker{
@@ -588,8 +588,9 @@ a{color:inherit}
   }
   .hero-copy{padding-bottom:clamp(30px,4vw,58px)}
   .manifesto-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
-  .drop-grid{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:start}
-  .drop-fig{aspect-ratio:4/5}
+  .drop-grid{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:stretch}
+  .drop-fig{aspect-ratio:auto;border:0;min-height:clamp(420px,40vw,600px);
+    margin-right:calc(var(--gut) * -1);margin-bottom:calc(clamp(48px,6.6vw,96px) * -1)}
 }
 
 @media (min-width:1000px){
