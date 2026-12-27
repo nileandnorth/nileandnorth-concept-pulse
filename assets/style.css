@@ -193,7 +193,7 @@ a{color:inherit}
   text-transform:uppercase;
   letter-spacing:-.05em;
   line-height:.76;
-  font-size:clamp(2.6rem,13.8vw,16rem);
+  font-size:clamp(2.2rem,12.1vw,11rem);
   white-space:nowrap;
   margin:clamp(8px,1.6vw,20px) 0 0;
   padding-inline:var(--gut);
@@ -447,7 +447,7 @@ a{color:inherit}
   text-transform:uppercase;
   letter-spacing:-.055em;
   line-height:.78;
-  font-size:clamp(3.2rem,16.6vw,13.5rem);
+  font-size:clamp(2.8rem,14vw,12.5rem);
   white-space:nowrap;
   margin-right:calc(var(--gut) * -1);
 }
@@ -608,6 +608,13 @@ a{color:inherit}
 
 @media (max-width:759px){
   .topmeta{display:none}
+  .topnav a{font-size:10px;letter-spacing:.09em}
+}
+
+@media (max-width:379px){
+  .topbar{flex-wrap:wrap;row-gap:10px}
+  .topnav{width:100%;justify-content:space-between;order:3}
+  .topnav a{font-size:11px}
   .hero-figure{margin-inline:0}
   .unit-media{position:static}
   .stats li + li{padding-left:10px}

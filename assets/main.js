@@ -88,6 +88,34 @@
   window.addEventListener('resize', onScroll);
   update();
 
+  /* ---- fit oversized display type to the column, never clip letters ---- */
+  var fitEls = Array.prototype.slice.call(document.querySelectorAll('[data-fit]'));
+  function fitType() {
+    fitEls.forEach(function (el) {
+      var cs = getComputedStyle(el);
+      var avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!avail || avail < 40) return;
+      el.style.fontSize = '';                       // reset to the stylesheet size
+      var base = parseFloat(getComputedStyle(el).fontSize);
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var textW = range.getBoundingClientRect().width;
+      if (!textW) return;
+      var size = base * (avail / textW);
+      var max = parseFloat(el.getAttribute('data-fit-max')) || 260;
+      size = Math.max(24, Math.min(size, max));
+      el.style.fontSize = size.toFixed(2) + 'px';
+    });
+  }
+  var fitTimer;
+  function queueFit() { clearTimeout(fitTimer); fitTimer = setTimeout(fitType, 80); }
+  if (fitEls.length) {
+    fitType();
+    window.addEventListener('resize', queueFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitType);
+    window.addEventListener('load', fitType);
+  }
+
   /* ---- drop button ---- */
   var btn = document.getElementById('dropBtn');
   var note = document.getElementById('dropNote');
