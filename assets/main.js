@@ -141,6 +141,22 @@
     qsa('.ticker-track').forEach(function (t) { tickIo.observe(t); });
   }
 
+
+  /* warm the pin image before its section arrives, so entry does not hitch */
+  (function () {
+    var imgs = document.querySelectorAll('.pour-pin img, .rooms-pin img, .unit-pin img');
+    Array.prototype.forEach.call(imgs, function (img) {
+      if (!img.decode) return;
+      var warm = function () { img.decode().catch(function () {}); };
+      if ('IntersectionObserver' in window) {
+        var wio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { warm(); wio.disconnect(); } });
+        }, { rootMargin: '150% 400%' });
+        wio.observe(img);
+      } else { warm(); }
+    });
+  })();
+
   /* ---------- scroll engine ---------- */
   var vh = window.innerHeight;
   var y = window.pageYOffset || doc.scrollTop || 0;
@@ -285,6 +301,10 @@
       dirty = true;
     }, { passive: true });
     window.addEventListener('load', function () { measure(); dirty = true; requestFrame(); });
+
+    /* one late re-measure: fonts, images and the first layout settle after load,
+       and a pin measured too early can come out with no travel at all */
+    setTimeout(function () { measure(); write(); }, 400);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { measure(); dirty = true; requestFrame(); });
     }
