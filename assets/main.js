@@ -16,28 +16,61 @@
   });
 
   /* ---------- entrances ---------- */
-  var oneShot = qsa('[data-reveal],[data-wipe],[data-lines]');
+  /* A clipped element (clip-path: inset(0 0 100% 0)) reports no intersection,
+     so wipe blocks are watched through their parent. A rect check in the
+     scroll loop is the safety net: nothing can stay hidden once it is on screen. */
+  var watch = qsa('[data-reveal],[data-wipe],[data-lines],[data-stagger]');
+  var pending = watch.slice();
 
-  function show(el) { el.classList.add('is-in'); }
+  function show(el) {
+    if (!el || el.classList.contains('is-in')) return;
+    el.classList.add('is-in');
+    var i = pending.indexOf(el);
+    if (i > -1) pending.splice(i, 1);
+    if (el.hasAttribute('data-stagger')) {
+      Array.prototype.slice.call(el.children).forEach(function (k, j) {
+        k.style.setProperty('--sd', (j * 55) + 'ms');
+        k.classList.add('is-in');
+      });
+    }
+  }
 
   if (!('IntersectionObserver' in window) || reduce) {
-    oneShot.forEach(show);
-    qsa('[data-stagger] > *').forEach(show);
+    watch.forEach(show);
+    qsa('[data-stagger] > *').forEach(function (k) { k.classList.add('is-in'); });
+    pending = [];
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        show(e.target);
-        var kids = e.target.hasAttribute('data-stagger') ? Array.prototype.slice.call(e.target.children) : [];
-        kids.forEach(function (k, i) {
-          k.style.setProperty('--sd', (i * 55) + 'ms');
-          show(k);
-        });
+        if (e.target.__wipe) {
+          e.target.__wipe.forEach(show);
+        } else {
+          show(e.target);
+        }
         io.unobserve(e.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    oneShot.forEach(function (el) { io.observe(el); });
-    qsa('[data-stagger]').forEach(function (el) { io.observe(el); });
+
+    watch.forEach(function (el) {
+      if (el.hasAttribute('data-wipe')) {
+        var host = el.parentElement || el;
+        (host.__wipe = host.__wipe || []).push(el);
+        io.observe(host);
+      } else {
+        io.observe(el);
+      }
+    });
+
+    /* Guarantee: anything that has reached the viewport is shown, whatever the
+       observer does. Runs until nothing is left, then stops. */
+    var net = setInterval(function () {
+      if (!pending.length) { clearInterval(net); return; }
+      var limit = window.innerHeight * 0.96;
+      for (var i = pending.length - 1; i >= 0; i--) {
+        if (pending[i].getBoundingClientRect().top < limit) show(pending[i]);
+      }
+    }, 180);
   }
 
   /* ---------- equaliser ---------- */
