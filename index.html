@@ -35,7 +35,7 @@
 
     <div class="hero-body">
       <div class="hero-copy">
-        <p class="statement">Loud<br>is a<br>language.</p>
+        <p class="statement"><span class="ln"><span class="ln__i">Loud</span></span><br><span class="ln"><span class="ln__i">is a</span></span><br><span class="ln"><span class="ln__i">language.</span></span></p>
         <p class="lede">Two units built for the volume you actually live at. No app. No subscription. No apology.</p>
         <a class="cue" href="#manifesto">Scroll<span aria-hidden="true">&#8595;</span></a>
       </div>
@@ -66,7 +66,9 @@
       <p class="label label--r">No app / No subscription</p>
     </div>
 
-    <h2 class="display" id="manifestoTitle" data-reveal>Quiet is a setting.<br>Not a house style.</h2>
+    <h2 class="display" id="manifestoTitle" data-lines><span class="ln"><span class="ln__i">Quiet is a setting.</span></span><br><span class="ln"><span class="ln__i">Not a house style.</span></span></h2>
+
+    <div class="eq" data-eq aria-hidden="true"></div>
 
     <div class="manifesto-grid">
       <p class="body-lg" data-reveal>We build for the room that gets loud. The walk home at 2 a.m. The basement with one working socket. Sound you feel in your chest before your ears catch up.</p>
@@ -95,16 +97,20 @@
 
     <div class="unit-grid">
       <div class="unit-media">
-        <figure class="tile tile--acid" data-wipe>
+        <figure class="tile tile--acid" data-wipe="up">
           <img src="assets/img/hero-960.webp"
                srcset="assets/img/hero-640.webp 640w, assets/img/hero-960.webp 960w, assets/img/hero-1254.webp 1254w"
                sizes="(max-width: 899px) 100vw, 44vw"
                width="1254" height="1254" loading="lazy" decoding="async"
                alt="Unit 01 headphones, front view, on flat acid lime.">
         </figure>
-        <figure class="tile tile--detail" data-parallax="18">
+        <figure class="tile tile--detail" data-wipe="left" data-parallax="55">
           <img src="assets/img/side-720.webp"
                srcset="assets/img/side-480.webp 480w, assets/img/side-720.webp 720w, assets/img/side-960.webp 960w"
+               sizes="(max-width: 899px) 100vw, 44vw"
+               width="960" height="960" loading="lazy" decoding="async"
+               alt="Unit 01 in three-quarter profile: hinge, hex bolts, lime strip and the one physical slide switch on the left cup.">
+        </figure>
                sizes="(max-width: 899px) 100vw, 44vw"
                width="960" height="960" loading="lazy" decoding="async"
                alt="Unit 01 in three-quarter profile: hinge, hex bolts, lime strip and the one physical slide switch on the left cup.">
@@ -112,10 +118,10 @@
       </div>
 
       <div class="unit-info">
-        <h2 class="display" id="unit01Title" data-reveal>Headphones for people who play it too loud.</h2>
+        <h2 class="display" id="unit01Title" data-reveal="scale">Headphones for people who play it too loud.</h2>
         <p class="body-lg" data-reveal>Sits tight and stays there. One switch on the left cup: on, or off. Volume lives on whatever is playing.</p>
 
-        <dl class="specs" data-reveal>
+        <dl class="specs" data-stagger>
           <div><dt>Driver</dt><dd>40 mm bio-cellulose</dd></div>
           <div><dt>Response</dt><dd>18 Hz - 22 kHz</dd></div>
           <div><dt>Playback</dt><dd>32 hours</dd></div>
@@ -136,7 +142,7 @@
       <img src="assets/img/macro-1200.webp"
            srcset="assets/img/macro-800.webp 800w, assets/img/macro-1200.webp 1200w, assets/img/macro-1429.webp 1429w"
            sizes="100vw"
-           width="1429" height="804" loading="lazy" decoding="async" data-parallax="46"
+           width="1429" height="804" loading="lazy" decoding="async" data-parallax="80"
            alt="Macro of black acoustic mesh with one lime stitched seam running across it.">
       <figcaption class="band-cap">Unit 02 / Block / Acid grille</figcaption>
     </figure>
@@ -146,32 +152,35 @@
       <p class="label label--r">1.4 kg</p>
     </div>
 
-    <h2 class="display" id="unit02Title" data-reveal>Built to be heard.</h2>
+    <h2 class="display" id="unit02Title" data-reveal="rise">Built to be heard.</h2>
 
-    <div class="unit-grid unit-grid--rev">
-      <div class="unit-info">
-        <p class="body-lg" data-reveal>A 1.4 kg block with a lime grille and one dial. It does not fit in a pocket. It was never going to.</p>
+    <div class="unit-pin">
+      <div class="unit-pin__stage">
+        <div class="unit-pin__track" data-track>
+          <div class="unit-pin__copy" data-stop>
+            <p class="body-lg" data-reveal>A 1.4 kg block with a lime grille and one dial. It does not fit in a pocket. It was never going to.</p>
+            <p class="price" data-reveal>$129<span>per unit</span></p>
+          </div>
 
-        <dl class="specs" data-reveal>
-          <div><dt>Drivers</dt><dd>2 x 52 mm</dd></div>
-          <div><dt>Output</dt><dd>2 x 30 W</dd></div>
-          <div><dt>Playback</dt><dd>18 hours</dd></div>
-          <div><dt>Charge</dt><dd>USB-C, 2 h</dd></div>
-          <div><dt>Seal</dt><dd>IP67</dd></div>
-          <div><dt>Weight</dt><dd>1.4 kg</dd></div>
-          <div><dt>Control</dt><dd>One dial</dd></div>
-        </dl>
+          <dl class="specs unit-pin__specs">
+            <div data-stop><dt>Drivers</dt><dd>2 x 52 mm</dd></div>
+            <div data-stop><dt>Output</dt><dd>2 x 30 W</dd></div>
+            <div data-stop><dt>Playback</dt><dd>18 hours</dd></div>
+            <div data-stop><dt>Charge</dt><dd>USB-C, 2 h</dd></div>
+            <div data-stop><dt>Seal</dt><dd>IP67</dd></div>
+            <div data-stop><dt>Weight</dt><dd>1.4 kg</dd></div>
+            <div data-stop><dt>Control</dt><dd>One dial</dd></div>
+          </dl>
 
-        <p class="price" data-reveal>$129<span>per unit</span></p>
+          <figure class="tile tile--acid" data-stop data-wipe="up">
+            <img src="assets/img/speaker-960.webp"
+                 srcset="assets/img/speaker-640.webp 640w, assets/img/speaker-960.webp 960w, assets/img/speaker-1254.webp 1254w"
+                 sizes="(max-width: 899px) 100vw, 44vw"
+                 width="1254" height="1254" loading="lazy" decoding="async" data-parallax="45"
+                 alt="Unit 02 speaker: a black rectangular block with a lime metal grille and one knurled dial, on flat acid lime.">
+          </figure>
+        </div>
       </div>
-
-      <figure class="tile tile--acid" data-wipe>
-        <img src="assets/img/speaker-960.webp"
-             srcset="assets/img/speaker-640.webp 640w, assets/img/speaker-960.webp 960w, assets/img/speaker-1254.webp 1254w"
-             sizes="(max-width: 899px) 100vw, 44vw"
-             width="1254" height="1254" loading="lazy" decoding="async" data-parallax="22"
-             alt="Unit 02 speaker: a black rectangular block with a lime metal grille and one knurled dial, on flat acid lime.">
-      </figure>
     </div>
   </section>
 
@@ -181,7 +190,7 @@
       <p class="label label--r">One night</p>
     </div>
 
-    <h2 class="mega" id="dropTitle" data-fit data-fit-max="210">Drop 001</h2>
+    <h2 class="mega" id="dropTitle" data-fit data-fit-max="210" data-panx="3">Drop 001</h2>
 
     <div class="drop-grid">
       <div class="drop-copy">
@@ -189,7 +198,7 @@
         <p class="stamp" data-reveal>12 JAN 2027 / 20:00 GMT</p>
         <button class="btn" id="dropBtn" type="button" aria-expanded="false" aria-controls="dropNote" data-reveal>Get the drop</button>
 
-        <ul class="drop-list" data-reveal style="--i:3">
+        <ul class="drop-list" data-stagger>
           <li><span>Unit 01 / Over ear</span><b>$189</b></li>
           <li><span>Unit 02 / Block</span><b>$129</b></li>
           <li><span>Both units</span><b>$299</b></li>
@@ -203,7 +212,7 @@
         <img src="assets/img/worn-840.webp"
              srcset="assets/img/worn-560.webp 560w, assets/img/worn-840.webp 840w, assets/img/worn-959.webp 959w"
              sizes="(max-width: 759px) 100vw, 42vw"
-             width="1122" height="1402" loading="lazy" decoding="async" data-parallax="30"
+             width="1122" height="1402" loading="lazy" decoding="async" data-parallax="65"
              alt="Profile crop of a person in a black hood wearing Unit 01 headphones, on flat lime.">
         <figcaption class="fig-label fig-label--acid">Worn / Unit 01</figcaption>
       </figure>
