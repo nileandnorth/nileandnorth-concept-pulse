@@ -253,7 +253,7 @@ a{color:inherit}
   height:auto;
   animation:heroIn .7s var(--ease) both;
 }
-@keyframes heroIn{from{transform:scale(1.05)}to{transform:scale(1)}}
+@keyframes heroIn{from{scale:1.06}to{scale:1}}
 
 .fig-label{
   position:absolute;
