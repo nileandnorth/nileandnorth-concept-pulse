@@ -243,7 +243,10 @@
         var d = Math.abs(pin.centres[k] - mid);
         if (fade && pin.items[k]) {
           var el = pin.items[k];
-          var u = Math.min(1.5, d / (el.offsetWidth / 2));
+          var rc = el.getBoundingClientRect();
+          var vw = document.documentElement.clientWidth;
+          var off = Math.abs(rc.left + rc.width / 2 - vw / 2);
+          var u = Math.min(1.5, off / (rc.width / 2));
           var op;
           if (u < 0.15) op = 1;
           else if (u < 0.26) op = 1 - (u - 0.15) / 0.11 * 0.65;
