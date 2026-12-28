@@ -191,12 +191,61 @@
     });
   }
 
+  /* ---------- pinned horizontal sequence ---------- */
+  var pins = [];
+
+  function setupPins() {
+    pins = [];
+    if (reduce) return;
+    qsa('.unit-pin').forEach(function (sec) {
+      var track = sec.querySelector('[data-track]');
+      var stage = sec.querySelector('.unit-pin__stage');
+      if (!track || !stage) return;
+      track.style.transform = 'translate3d(0,0,0)';
+      var travel = Math.max(0, track.scrollWidth - track.clientWidth);
+      sec.style.height = travel > 0 ? (stage.offsetHeight + travel) + 'px' : '';
+      var items = qsa('[data-stop]', track);
+      pins.push({
+        sec: sec, track: track, travel: travel, items: items,
+        centres: items.map(function (el) { return el.offsetLeft + el.offsetWidth / 2; }),
+        top: 0, active: -1
+      });
+    });
+  }
+
+  function drawPins() {
+    for (var i = 0; i < pins.length; i++) {
+      var pin = pins[i];
+      if (!pin.travel) continue;
+      if (pin.top > y + vh || pin.top + pin.travel + vh < y) continue;
+      var p = clamp((y - pin.top) / pin.travel, 0, 1);
+      pin.track.style.transform = 'translate3d(' + (-p * pin.travel).toFixed(2) + 'px,0,0)';
+      var mid = p * pin.travel + pin.track.clientWidth / 2;
+      var best = 0, bestD = Infinity;
+      for (var k = 0; k < pin.centres.length; k++) {
+        var d = Math.abs(pin.centres[k] - mid);
+        if (d < bestD) { bestD = d; best = k; }
+      }
+      if (best !== pin.active) {
+        pin.active = best;
+        for (var j = 0; j < pin.items.length; j++) {
+          pin.items[j].classList.toggle('is-on', j === best);
+        }
+      }
+    }
+  }
+
   function measure() {
     vh = window.innerHeight;
     for (var i = 0; i < tracks.length; i++) {
       var r = tracks[i].host.getBoundingClientRect();
       tracks[i].top = r.top + y;
       tracks[i].h = r.height;
+    }
+    setupPins();
+    for (var k = 0; k < pins.length; k++) {
+      var box = pins[k].sec.getBoundingClientRect();
+      pins[k].top = box.top + y;
     }
   }
 
@@ -207,6 +256,7 @@
       var p = clamp((y + vh - t.top) / (t.h + vh), 0, 1) * 2 - 1;
       t.fn(p);
     }
+    drawPins();
   }
 
   function loop(now) {
