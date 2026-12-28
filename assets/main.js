@@ -237,9 +237,20 @@
       var p = clamp((y - pin.top) / pin.travel, 0, 1);
       pin.track.style.transform = 'translate3d(' + (-p * pin.travel).toFixed(2) + 'px,0,0)';
       var mid = p * pin.travel + pin.track.clientWidth / 2;
+      var fade = window.matchMedia('(max-width:759px)').matches;
       var best = 0, bestD = Infinity;
       for (var k = 0; k < pin.centres.length; k++) {
         var d = Math.abs(pin.centres[k] - mid);
+        if (fade && pin.items[k]) {
+          var el = pin.items[k];
+          var u = Math.min(1.5, d / (el.offsetWidth / 2));
+          var op;
+          if (u < 0.15) op = 1;
+          else if (u < 0.26) op = 1 - (u - 0.15) / 0.11 * 0.65;
+          else if (u < 1.1) op = 0.35;
+          else op = Math.max(0, 0.35 - (u - 1.1) / 0.3 * 0.35);
+          el.style.setProperty('--o', op.toFixed(3));
+        }
         if (d < bestD) { bestD = d; best = k; }
       }
       if (best !== pin.active) {
