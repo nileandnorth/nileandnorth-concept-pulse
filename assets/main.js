@@ -129,10 +129,13 @@
     });
   });
 
+  /* the fitted display line drifts down a touch against the figure beside it.
+     Horizontal motion is avoided here: the type is fitted edge to edge, so any
+     sideways shift would clip it. */
   qsa('[data-panx]').forEach(function (el) {
     var amt = parseFloat(el.getAttribute('data-panx')) || 3;
     addTrack(el.closest('section') || el.parentElement, 'centre', function (p) {
-      el.style.transform = 'translate3d(' + (p * amt).toFixed(2) + '%,0,0)';
+      el.style.transform = 'translate3d(0,' + (((p + 1) * 0.5 * amt * 4).toFixed(1)) + 'px,0)';
     });
   });
 
