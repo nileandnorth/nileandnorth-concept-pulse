@@ -691,3 +691,54 @@ body.ready .masthead{clip-path:inset(-8% 0 -8% 0)}
   .ticker-track,.cue span,.hero-media img{animation:none}
   .band img,.drop-fig img{transform:none}
 }
+
+/* pinned unit 02 sequence */
+.unit-pin{position:relative}
+.unit-pin__stage{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  margin-inline:calc(var(--gut) * -1);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.unit-pin__track{
+  display:flex;align-items:stretch;
+  gap:clamp(12px,2.4vw,26px);
+  height:clamp(200px,30svh,280px);
+  padding-inline:var(--gut);
+  will-change:transform;
+}
+.unit-pin__copy{
+  flex:0 0 auto;width:min(80vw,440px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding-block:2px 6px;
+}
+.unit-pin__copy .price{margin-top:0}
+.unit-pin__specs{display:contents}
+.unit-pin__track .specs > div{
+  flex:0 0 auto;width:min(72vw,320px);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  gap:10px;margin:0;padding:14px 0 20px;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule-soft);
+  opacity:.4;transition:opacity .6s var(--ease);
+}
+.unit-pin__track .specs > div.is-on{opacity:1}
+.unit-pin__track .specs dd{
+  text-align:left;font-size:clamp(1.6rem,7vw,2.3rem);font-weight:800;
+  letter-spacing:-.02em;font-stretch:112%;
+}
+.unit-pin__track .specs dt{font-size:10px;letter-spacing:.15em}
+.unit-pin__track .tile{
+  flex:0 0 auto;width:min(80vw,430px);height:100%;aspect-ratio:auto;margin:0;
+}
+.unit--two .unit-pin__track .tile--acid{height:100%;min-height:0;align-self:stretch}
+.unit-pin__track .tile img{object-fit:contain;padding:6%}
+
+@media (prefers-reduced-motion:reduce){
+  .unit-pin__stage{position:static;height:auto;overflow:visible;display:block;margin-inline:0}
+  .unit-pin__track{display:block;height:auto;padding-inline:0;transform:none!important}
+  .unit-pin__copy{width:auto;display:block}
+  .unit-pin__specs{display:block;margin-top:clamp(22px,3vw,38px);border-top:1px solid var(--rule)}
+  .unit-pin__track .specs > div{width:auto;display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;padding:11px 0;opacity:1}
+  .unit-pin__track .specs dd{text-align:right;font-size:clamp(.92rem,1.1vw,1.02rem);letter-spacing:0}
+  .unit-pin__track .tile{width:auto;height:auto;aspect-ratio:1;margin-top:clamp(20px,3.4vw,40px)}
+  .unit--two .unit-pin__track .tile--acid{height:auto;aspect-ratio:1;min-height:clamp(280px,34vw,560px)}
+}
