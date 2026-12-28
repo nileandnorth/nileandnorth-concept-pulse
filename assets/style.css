@@ -753,16 +753,18 @@ body.ready .masthead{clip-path:inset(-8% 0 -8% 0)}
     background:var(--paper);color:var(--ink);
     border-top:1px solid rgba(11,11,11,.16);
     border-bottom:1px solid rgba(11,11,11,.16);
-    opacity:.4;
   }
-  .unit-pin .unit-pin__track .specs > div.is-on{opacity:1}
+  .unit-pin .unit-pin__track .specs dt,
+  .unit-pin .unit-pin__track .specs dd{
+    color:var(--ink);opacity:var(--o,1);
+  }
   .unit-pin .unit-pin__track .specs dt{
-    width:100%;color:var(--ink);font-size:11px;letter-spacing:.16em;
+    width:100%;font-size:11px;letter-spacing:.16em;
     padding-bottom:12px;border-bottom:1px solid rgba(11,11,11,.16);
   }
   .unit-pin .unit-pin__track .specs dd{
-    color:var(--ink);text-align:left;
-    font-size:clamp(2.5rem,12.4vw,4rem);line-height:.92;letter-spacing:-.03em;
+    width:max-content;max-width:100%;text-align:left;
+    font-size:clamp(2rem,10.4vw,3.4rem);line-height:.94;letter-spacing:-.03em;
   }
-  .unit-pin .unit-pin__track .tile{width:min(88vw,430px)}
+  .unit-pin .unit-pin__track .tile{width:min(88vw,360px)}
 }
